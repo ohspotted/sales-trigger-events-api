@@ -8,7 +8,7 @@
 
 The **OhSpotted Sales Trigger Events API** turns the changes on your target accounts into sales triggers: a company hires, grows, repositions or posts something new, and you hear about it the next morning.
 
-- **Read New Trigger Events** — The signals found on every page of the list since each was added, newest first: the same as The Tea in the app.
+- **Read New Trigger Events** — The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included.
 - **Trigger Events of One Account** — The signals found on one page since the account added it, newest first.
 - **Mark an Account as Seen** — Send paused, muted and/or seen.
 
@@ -48,7 +48,7 @@ pip install requests        # Python
 
 ## Read New Trigger Events
 
-The signals found on every page of the list since each was added, newest first: the same as The Tea in the app.
+The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included. For a period, with the post radars' posts and who engaged too, use GET /signals/export.
 
 `GET https://www.ohspotted.com/api/v1/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs)
 
@@ -102,6 +102,7 @@ type ReadNewTriggerEvents = {
     unread?: boolean;
   }[];
   unread_total?: number;
+  radar_unread_total?: number;
 };
 
 const headers = { Authorization: `Bearer ${process.env.OHSPOTTED_API_KEY!}`, "Content-Type": "application/json" };
@@ -139,7 +140,8 @@ Example response from the API reference, abridged.
       "unread": true
     }
   ],
-  "unread_total": 1
+  "unread_total": 1,
+  "radar_unread_total": 2
 }
 ```
 
@@ -152,7 +154,7 @@ Example response from the API reference, abridged.
 | `signals[].target_id` | string | The target it was found on |
 | `signals[].target_name` | string | That page's name; null before a read |
 | `signals[].target_url` | string | That page's canonical address |
-| `signals[].kind` | string | What changed: new_post, position_changed, headline_changed, location_changed, open_to_work_on/off, hiring_on/off, tagline_changed, description_changed, headcoun |
+| `signals[].kind` | string | What changed. new_post: A new post (after: its start; link: the post). position_changed: A new position (before and after: the positions). headline_changed: A n |
 | `signals[].importance` | integer | 1: small news. 2: worth a look. 3: the kind of change you want to hear about quickly. |
 | `signals[].before` | string | The previous value, when there is one |
 | `signals[].after` | string | The new value, or what is new (a post's start) |
@@ -160,6 +162,7 @@ Example response from the API reference, abridged.
 | `signals[].occurred_at` | string | When it happened if the page says it, else when it was noticed |
 | `signals[].unread` | boolean | Found after the account last looked at the target |
 | `unread_total` | integer | Unread signals of what is read (the page, or the whole list), whatever limit and unread leave out |
+| `radar_unread_total` | integer | Unread posts of the list's post radars (GET /radars/posts), so one call counts everything new |
 
 ## Trigger Events of One Account
 
@@ -217,6 +220,7 @@ type TriggerEventsOfOneAccount = {
     unread?: boolean;
   }[];
   unread_total?: number;
+  radar_unread_total?: number;
 };
 
 const headers = { Authorization: `Bearer ${process.env.OHSPOTTED_API_KEY!}`, "Content-Type": "application/json" };
@@ -253,7 +257,8 @@ Example response from the API reference, abridged.
       "unread": true
     }
   ],
-  "unread_total": 1
+  "unread_total": 1,
+  "radar_unread_total": 2
 }
 ```
 
@@ -266,7 +271,7 @@ Example response from the API reference, abridged.
 | `signals[].target_id` | string | The target it was found on |
 | `signals[].target_name` | string | That page's name; null before a read |
 | `signals[].target_url` | string | That page's canonical address |
-| `signals[].kind` | string | What changed: new_post, position_changed, headline_changed, location_changed, open_to_work_on/off, hiring_on/off, tagline_changed, description_changed, headcoun |
+| `signals[].kind` | string | What changed. new_post: A new post (after: its start; link: the post). position_changed: A new position (before and after: the positions). headline_changed: A n |
 | `signals[].importance` | integer | 1: small news. 2: worth a look. 3: the kind of change you want to hear about quickly. |
 | `signals[].before` | string | The previous value, when there is one |
 | `signals[].after` | string | The new value, or what is new (a post's start) |
@@ -274,6 +279,7 @@ Example response from the API reference, abridged.
 | `signals[].occurred_at` | string | When it happened if the page says it, else when it was noticed |
 | `signals[].unread` | boolean | Found after the account last looked at the target |
 | `unread_total` | integer | Unread signals of what is read (the page, or the whole list), whatever limit and unread leave out |
+| `radar_unread_total` | integer | Unread posts of the list's post radars (GET /radars/posts), so one call counts everything new |
 
 ## Mark an Account as Seen
 
@@ -392,7 +398,7 @@ Example response from the API reference, abridged.
 | `name` | string | From the latest read; null before it |
 | `headline` | string | Headline, tagline or job's company |
 | `status` | string |  |
-| `pause_reason` | string | Why a paused page is paused: you, no credits left, or beyond the free plan |
+| `pause_reason` | string | Why a paused page is paused: you, no credits left, beyond what the plan reads, or our team |
 | `muted` | boolean | Left out of the daily email |
 | `waiting_first_read` | boolean | The first read isn't done yet |
 | `unavailable` | boolean | The page can't be read any more |
