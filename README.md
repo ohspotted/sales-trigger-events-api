@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.ohspotted.com"><img src="images/banner.png" alt="Sales Trigger Events API by OhSpotted" width="100%"></a>
+  <a href="https://www.ohspotted.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sales-trigger-events-api"><img src="images/banner.png" alt="Sales Trigger Events API by OhSpotted" width="100%"></a>
 </p>
 
 # Sales Trigger Events API
 
-[![Get API key](https://img.shields.io/badge/OhSpotted-Get%20an%20API%20key-111827)](https://www.ohspotted.com/signup) [![API docs](https://img.shields.io/badge/Docs-API%20reference-0EA5E9)](https://www.ohspotted.com/docs) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Get API key](https://img.shields.io/badge/OhSpotted-Get%20an%20API%20key-111827)](https://www.ohspotted.com/signup?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api) [![API docs](https://img.shields.io/badge/Docs-API%20reference-0EA5E9)](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **OhSpotted Sales Trigger Events API** turns the changes on your target accounts into sales triggers: a company hires, grows, repositions or posts something new, and you hear about it the next morning.
 
@@ -36,7 +36,7 @@ Use it for account-based selling, outbound timing, customer success and keeping 
 
 ## How it works
 
-1. **[Create an OhSpotted account](https://www.ohspotted.com/signup)** and copy your API key from [your account](https://www.ohspotted.com/app#api).
+1. **[Create an OhSpotted account](https://www.ohspotted.com/signup?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api)** and copy your API key from [your account](https://www.ohspotted.com/app?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api#api).
 2. **Call `https://www.ohspotted.com/api/v1`** with the header `Authorization: Bearer YOUR_API_KEY`.
 3. **Use the result** in your app, or read the morning's changes in OhSpotted's daily email.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included. For a period, with the post radars' posts and who engaged too, use GET /signals/export.
 
-`GET https://www.ohspotted.com/api/v1/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs)
+`GET https://www.ohspotted.com/api/v1/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api)
 
 ### Request parameters
 
@@ -168,7 +168,7 @@ Example response from the API reference, abridged.
 
 The signals found on one page since the account added it, newest first. A signal is a change between two daily reads: nothing is found between them, and a change made and undone between two reads is never seen.
 
-`GET https://www.ohspotted.com/api/v1/targets/{id}/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs)
+`GET https://www.ohspotted.com/api/v1/targets/{id}/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api)
 
 ### Request parameters
 
@@ -285,7 +285,7 @@ Example response from the API reference, abridged.
 
 Send paused, muted and/or seen. A paused page isn't read and costs nothing; a muted page is still read and its signals are kept, but it isn't in the daily email. seen: true marks every signal found on the page so far as seen. A page paused because it is beyond the plan can't be resumed (target_limit), nor one our team paused (paused_by_team), and resuming needs the credits of one read (no_credits).
 
-`PATCH https://www.ohspotted.com/api/v1/targets/{id}` · **No credit** · [API reference](https://www.ohspotted.com/docs)
+`PATCH https://www.ohspotted.com/api/v1/targets/{id}` · **No credit** · [API reference](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api)
 
 ### Request parameters
 
@@ -440,11 +440,11 @@ Ready-to-run examples live in [`examples/`](examples); each reads your key from 
 
 ### How do I authenticate?
 
-[Create an OhSpotted account](https://www.ohspotted.com/signup), copy your API key from [your account](https://www.ohspotted.com/app#api) and send it as `Authorization: Bearer YOUR_API_KEY` with every request to `https://www.ohspotted.com/api/v1`. Keys start with `spt_`.
+[Create an OhSpotted account](https://www.ohspotted.com/signup?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api), copy your API key from [your account](https://www.ohspotted.com/app?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api#api) and send it as `Authorization: Bearer YOUR_API_KEY` with every request to `https://www.ohspotted.com/api/v1`. Keys start with `spt_`.
 
 ### How much does it cost?
 
-`GET /signals`: No credit, `GET /targets/{id}/signals`: No credit, `PATCH /targets/{id}`: No credit. The API itself isn't billed: what uses credits is reading the pages you follow, once a day (3 credits a day for a company page, 1 for a job post). The free plan includes 120 credits a month and 2 pages; the Spotter plan follows up to 200. See [OhSpotted pricing](https://www.ohspotted.com/pricing).
+`GET /signals`: No credit, `GET /targets/{id}/signals`: No credit, `PATCH /targets/{id}`: No credit. The API itself isn't billed: what uses credits is reading the pages you follow, once a day (3 credits a day for a company page, 1 for a job post). The free plan includes 120 credits a month and 2 pages; the Spotter plan follows up to 200. See [OhSpotted pricing](https://www.ohspotted.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api).
 
 ### Which signals make good sales triggers?
 
@@ -491,19 +491,19 @@ Use OhSpotted from your own language with a typed client:
 
 ## Support
 
-- 📚 Read the [API reference](https://www.ohspotted.com/docs).
+- 📚 Read the [API reference](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api).
 - ✉️ Write to [contact@ohspotted.com](mailto:contact@ohspotted.com).
-- 🔑 [Get your API key](https://www.ohspotted.com/signup).
+- 🔑 [Get your API key](https://www.ohspotted.com/signup?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api).
 
 ---
 
 <p align="center">
-  <a href="https://www.ohspotted.com">
+  <a href="https://www.ohspotted.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sales-trigger-events-api">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="OhSpotted" height="28">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.ohspotted.com">OhSpotted</a>. Examples are released under the MIT license.</sub>
+  <sub>Built by <a href="https://www.ohspotted.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sales-trigger-events-api">OhSpotted</a>. Examples are released under the MIT license.</sub>
 </p>

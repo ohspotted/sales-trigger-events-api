@@ -28,4 +28,4 @@ export OHSPOTTED_API_KEY="your-api-key"   # https://www.ohspotted.com/signup
 | Node.js | [`nodejs/account_events.mjs`](nodejs/account_events.mjs) |
 | Node.js | [`nodejs/mark_account_seen.mjs`](nodejs/mark_account_seen.mjs) |
 
-Questions? Read the [API reference](https://www.ohspotted.com/docs).
+Questions? Read the [API reference](https://www.ohspotted.com/docs?utm_source=github&utm_medium=referral&utm_campaign=sales-trigger-events-api).
